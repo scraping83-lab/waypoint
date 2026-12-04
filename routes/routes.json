@@ -1,5 +1,5 @@
 [
   { "name": "Lakeshore Loop", "distanceMi": 3.1, "gainFt": 350, "difficulty": "easy", "region": "North" },
   { "name": "Ridge Traverse", "distanceMi": 7.4, "gainFt": 2100, "difficulty": "hard", "region": "West" },
-  { "name": "Broken Arrow", "distanceMi": 5.2, "gainFt": 2100, "difficulty": "hard", "region": "North"}
+  { "name": "Broken Arrow", "distanceMi": 5.2, "gainFt": 1800, "difficulty": "hard", "region": "North"}
 ]
