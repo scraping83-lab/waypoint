@@ -1,0 +1,31 @@
+name: Scaffold
+on:
+  issues:
+    types: [opened, reopened]
+  pull_request:
+    types: [closed]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+jobs: 
+  scaffold:
+    if: github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'route-request')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Branch, stub and draft pull request
+        uses: actions/github/github-script@v8
+        with:
+          script: |
+            const body = context.payload.issue.body || "";
+            const field = (id) => (body.match(new RegExp("### " + id + "[^\\n]*\\n\\n([^\\n]*)")) || [])[1]?.trim();
+            const name = field("Route name")
+            const distance = field("Distance in miles");
+            const gain = field("Elevation gain in feet");
+            const difficulty = field("Difficulty");
+            if (!name || !distance || !gain || !difficulty) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: context.payload.issue.number, body: "Route request incomplete: I need a name, distance, gain and difficulty before I can open a branch."});
+              return;
+            }
+            await github.rest.issue.createComment({ ...context.repo, issue_number: context.payload.issue.number, body:  `Request received: ${name}, ${distance} mi, ${gain} ft, ${difficulty}.`});
+              
