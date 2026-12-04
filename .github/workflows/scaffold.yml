@@ -44,17 +44,17 @@ jobs:
             await github.rest.issues.addLabels({ ...context.repo, issue_number: pr.data.number, labels: [difficulty] });
             await github.rest.issues.createComment({ ...context.repo, issue_number: context.payload.issue.number, body: `Draft pull request #${pr.data.number} is ready on \`${branch}\`. Fill in the route details and mark it ready for review.` });
   ship:
-    if: github.event.name == 'pull_request' && github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'route/')
+    if: github.event_name == 'pull_request' && github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'route/')
     runs-on: ubuntu-latest
     steps:
       - name: Close the loop on the issue
         uses: actions/github-script@v8
         with:
           script: |
-            const match = context.payload.pull_request.body?.match(/Closes #(\d+)\);
+            const match = context.payload.pull_request.body?.match(/Closes #(\d+)/);
             if (!match) return;
             const n = Number(match[1]);
-            await github.rest.issue.createComment({ ...context.repo, issue_number: n, body: `Shipped in $${context.payload.pull_request.number}.` });
+            await github.rest.issue.createComment({ ...context.repo, issue_number: n, body: `Shipped in #${context.payload.pull_request.number}.` });
             await github.rest.issue.update({ ...context.repo, issue_number: n, state: "close" });            
     
               
