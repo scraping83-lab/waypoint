@@ -54,7 +54,7 @@ jobs:
             const match = context.payload.pull_request.body?.match(/Closes #(\d+)/);
             if (!match) return;
             const n = Number(match[1]);
-            await github.rest.issue.createComment({ ...context.repo, issue_number: n, body: `Shipped in #${context.payload.pull_request.number}.` });
-            await github.rest.issue.update({ ...context.repo, issue_number: n, state: "close" });            
+            await github.rest.issues.createComment({ ...context.repo, issue_number: n, body: `Shipped in #${context.payload.pull_request.number}.` });
+            await github.rest.issues.update({ ...context.repo, issue_number: n, state: "close" });            
     
               
